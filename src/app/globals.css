@@ -1,7 +1,81 @@
 ﻿@import "tailwindcss";
 
-/* Дизайн-токени додамо в @theme на наступному кроці. */
+/*
+  Дизайн-токени. Розміри в дизайн-px макета 1440px (у rem: 1rem = 16px).
+  Відступи окремо не оголошуємо: беремо кроки 8, 12, 16, 24, 32 px,
+  тобто класи з числами 2, 3, 4, 6, 8 (p-4, gap-6).
+  static: усі змінні завжди потрапляють у CSS, навіть якщо ще не використані.
+*/
+@theme static {
+  /* Кольори: стандартну палітру Tailwind скидаємо */
+  --color-*: initial;
+  --color-canvas: #fffcfc; /* фон сторінки */
+  --color-surface: #fffbef; /* картки */
+  --color-line: #ffe18c; /* декор, лінії карток, hover кнопки без заливки */
+  --color-accent: #ffc71d; /* заливка основної кнопки, рамка обох кнопок */
+  --color-accent-hover: #f2b800; /* hover кнопки із заливкою */
+  --color-ink: #584200; /* основний текст, текст на accent, фокус */
+  --color-ink-muted: #715500; /* другорядний текст */
+  --color-danger: #c0262d; /* помилка */
+  --color-online: #11d642; /* індикатор статусу */
 
-body {
-  margin: 0;
+  /* Розміри тексту: розмір, висота рядка, жирність. Трекінг не задається. */
+  --text-*: initial;
+  --text-display: 4rem; /* 64, головний заголовок, font-head */
+  --text-display--line-height: 1.2;
+  --text-display--font-weight: 700;
+  --text-lead: 2.25rem; /* 36, лід героя, font-body */
+  --text-lead--line-height: 1.3;
+  --text-lead--font-weight: 300;
+  --text-heading: 1.75rem; /* 28, назва в картці, font-head */
+  --text-heading--line-height: 1.2;
+  --text-heading--font-weight: 700;
+  --text-body: 1.25rem; /* 20, текст у картці, font-body */
+  --text-body--line-height: 1.3;
+  --text-body--font-weight: 300;
+  --text-caption: 1.25rem; /* 20, підпис секції, font-head */
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 500;
+  --text-control: 1.5rem; /* 24, навігація й кнопки, font-head */
+  --text-control--line-height: 1.2;
+  --text-control--font-weight: 700;
+  --text-status: 1.5rem; /* 24, статус «Відкрита до співпраці», font-body */
+  --text-status--line-height: 1.5;
+  --text-status--font-weight: 300;
+  --text-logo: 2.5rem; /* 40, логотип, font-head */
+  --text-logo--line-height: 1.5;
+  --text-logo--font-weight: 700;
+
+  /* Радіуси: стандартні скидаємо, кути прямі */
+  --radius-*: initial;
+  --radius-control: 0px; /* кнопки, поля */
+  --radius-card: 0px; /* картки, фото */
+
+  /* Пропорції картинок (стандартні лишаємо) */
+  --aspect-portrait: 265 / 320; /* фото героя */
+  --aspect-cover: 4 / 3; /* обкладинка роботи, припущення без Figma */
+
+  /* Лише для сторінок, не для компонентів: відстань між секціями */
+  --spacing-section: 3.5rem; /* 56 */
+}
+
+/* Шрифти беруть значення з next/font (див. fonts.ts) */
+@theme inline {
+  --font-*: initial;
+  --font-head: var(--font-head-src), Georgia, serif;
+  --font-body: var(--font-body-src), system-ui, sans-serif;
+}
+
+/* Мобільні (до 560px): менші головний заголовок і лід */
+@media (max-width: 560px) {
+  :root {
+    --text-display: 2rem; /* 32 */
+    --text-lead: 1.1875rem; /* 19 */
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-body text-ink;
+  }
 }
