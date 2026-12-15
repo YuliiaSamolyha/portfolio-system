@@ -11,9 +11,9 @@
   --color-*: initial;
   --color-canvas: #fffcfc; /* фон сторінки */
   --color-surface: #fffbef; /* картки */
-  --color-line: #ffe18c; /* декор, лінії карток, hover кнопки без заливки */
+  --color-line: #ffe18c; /* декор, лінії карток, hover обох кнопок (заливка) */
   --color-accent: #ffc71d; /* заливка основної кнопки, рамка обох кнопок */
-  --color-accent-hover: var(--color-accent); /* hover кнопки із заливкою: той самий колір, що й accent */
+  --color-accent-hover: var(--color-accent); /* зарезервований, кнопки його не використовують: hover обох кнопок має заливку line */
   --color-ink: #584200; /* основний текст, текст на accent, фокус */
   --color-ink-muted: #715500; /* другорядний текст */
   --color-danger: #c0262d; /* помилка */
