@@ -63,15 +63,19 @@ export default function Home() {
       </div>
 
       <section className="mt-6 grid gap-7 min-[861px]:grid-cols-[25.5rem_1fr] min-[861px]:gap-[6.5rem]">
-        <Image
-          src={portrait}
-          alt="Юлія Самолига"
-          priority
-          className="w-full aspect-portrait object-cover rounded-card"
-        />
+        <div className="relative aspect-portrait w-full min-[861px]:aspect-auto min-[861px]:min-h-[30.8rem]">
+          <Image
+            src={portrait}
+            alt="Юлія Самолига"
+            priority
+            fill
+            sizes="(min-width: 861px) 408px, 100vw"
+            className="object-cover rounded-card"
+          />
+        </div>
         <div className="flex flex-col justify-between gap-7">
           <div className="flex flex-col gap-6">
-            <h1 className="font-head text-display text-ink">Junior UI/UX Designer</h1>
+            <h1 className="font-head text-display text-ink min-[861px]:-mt-[0.2em]">Junior UI/UX Designer</h1>
             <p className="font-body text-lead text-ink-muted">
               Перетворюю ідеї на зрозумілі та зручні інтерфейси.
               <br />
