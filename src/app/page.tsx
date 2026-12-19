@@ -88,7 +88,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="process" className="mt-11 scroll-mt-6 pb-section">
+      <section id="process" className="mt-section scroll-mt-6 pb-section">
         <SectionCaption number="02" title="Процес роботи" />
         <div className="mt-6 grid grid-cols-1 gap-6 min-[561px]:grid-cols-2 min-[861px]:grid-cols-4">
           {steps.map((step) => (
