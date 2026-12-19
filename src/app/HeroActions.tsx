@@ -7,16 +7,24 @@ const goTo = (hash: string) => () => {
 };
 
 /** «Написати» у шапці. Сторінки контактів ще немає, тому веде якорем на #contacts. */
-export function WriteButton() {
-  return <Button onClick={goTo("#contacts")}>Написати</Button>;
+export function WriteButton({ className }: { className?: string }) {
+  return (
+    <Button className={className} onClick={goTo("#contacts")}>
+      Написати
+    </Button>
+  );
 }
 
 /** Кнопки героя. Ведуть якорями на секції (#contacts, #cases), щоб не було 404. */
 export function HeroActions() {
   return (
-    <div className="flex flex-wrap gap-4 min-[861px]:gap-[4.5rem]">
-      <WriteButton />
-      <Button variant="secondary" onClick={goTo("#cases")}>
+    <div className="flex flex-col items-center gap-4 min-[861px]:flex-row min-[861px]:gap-[4.5rem]">
+      <WriteButton className="w-full min-[861px]:w-auto" />
+      <Button
+        variant="secondary"
+        className="w-full min-[861px]:w-auto"
+        onClick={goTo("#cases")}
+      >
         Дивитись кейси
       </Button>
     </div>

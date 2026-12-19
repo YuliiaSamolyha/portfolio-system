@@ -17,10 +17,14 @@ const inputBase =
   "placeholder:text-ink-muted " +
   "focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-// Заповнене поле (підказка вже не видна) має заливку canvas. Hover заливку не змінює.
+// Заповнене поле (підказка вже не видна) має заливку canvas. При наведенні заливка line,
+// але у фокусі (під час друкування) завжди canvas.
 const inputDefault =
-  "bg-surface border-accent not-placeholder-shown:bg-canvas";
-const inputError = "bg-canvas border-danger";
+  "bg-surface border-accent not-placeholder-shown:bg-canvas " +
+  "hover:bg-line not-placeholder-shown:hover:bg-line " +
+  "focus:bg-canvas focus:hover:bg-canvas not-placeholder-shown:focus:hover:bg-canvas";
+const inputError =
+  "bg-canvas border-danger hover:bg-line focus:bg-canvas focus:hover:bg-canvas";
 const inputDisabled =
   "bg-canvas border-ink-muted text-ink-muted cursor-not-allowed";
 

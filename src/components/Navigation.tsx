@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "./Button";
 
 export interface NavigationItem {
   /** Текст пункту. */
@@ -34,7 +35,6 @@ export function Navigation({
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
-  const toggleRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function Navigation({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        toggleRef.current?.focus();
+        rootRef.current?.querySelector("button")?.focus();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
@@ -58,19 +58,18 @@ export function Navigation({
 
   return (
     <nav ref={rootRef} aria-label={label} className="relative">
-      <button
-        ref={toggleRef}
-        type="button"
+      <Button
+        variant="secondary"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className="font-head text-control rounded-control border-2 border-accent bg-transparent px-6 py-2 text-ink cursor-pointer hover:bg-line focus-visible:outline-4 focus-visible:outline-ink md:hidden"
+        className="min-[861px]:hidden"
       >
         {open ? "Закрити" : "Меню"}
-      </button>
+      </Button>
       <ul
         id={listId}
-        className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full z-10 mt-2 flex-col gap-2 border-2 border-accent bg-canvas p-4 md:static md:mt-0 md:flex md:flex-row md:gap-6 md:border-0 md:bg-transparent md:p-0`}
+        className={`${open ? "flex" : "hidden"} absolute left-0 top-full z-10 w-max min-w-full mt-2 flex-col gap-2 border-2 border-accent bg-canvas p-4 min-[861px]:static min-[861px]:mt-0 min-[861px]:w-auto min-[861px]:flex min-[861px]:flex-row min-[861px]:gap-6 min-[861px]:border-0 min-[861px]:bg-transparent min-[861px]:p-0`}
       >
         {items.map((item) => {
           const isActive = item.href === active;
