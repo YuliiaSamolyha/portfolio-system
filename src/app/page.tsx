@@ -49,7 +49,7 @@ const navItems = [
 
 export default function Home() {
   return (
-    <main className="px-6 pt-6 pb-12 min-[861px]:px-[6.5rem] min-[861px]:pt-11 min-[861px]:pb-[5.75rem]">
+    <main className="px-6 pt-6 pb-page-end-mobile desktop:px-page desktop:pt-page-top desktop:pb-page-end">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <p className="font-head text-logo text-ink">Юлія Самолига</p>
         <div className="flex items-center gap-6">
@@ -62,8 +62,8 @@ export default function Home() {
         <SectionCaption number="01" title="Головна сторінка" />
       </div>
 
-      <section className="mt-6 grid gap-7 min-[861px]:grid-cols-[25.5rem_1fr] min-[861px]:gap-[6.5rem]">
-        <div className="relative aspect-portrait w-full min-[861px]:aspect-auto min-[861px]:min-h-[30.8rem]">
+      <section className="mt-6 grid gap-hero-stack desktop:grid-cols-hero desktop:gap-page">
+        <div className="relative aspect-portrait w-full desktop:aspect-auto desktop:min-h-hero">
           <Image
             src={portrait}
             alt="Юлія Самолига"
@@ -73,9 +73,9 @@ export default function Home() {
             className="object-cover rounded-card"
           />
         </div>
-        <div className="flex flex-col justify-between gap-7">
+        <div className="flex flex-col justify-between gap-hero-stack">
           <div className="flex flex-col gap-6">
-            <h1 className="font-head text-display text-ink min-[861px]:-mt-[0.2em]">Junior UI/UX Designer</h1>
+            <h1 className="font-head text-display text-ink desktop:-mt-optical">Junior UI/UX Designer</h1>
             <p className="font-body text-lead text-ink-muted">
               Перетворюю ідеї на зрозумілі та зручні інтерфейси.
               <br />
@@ -90,7 +90,7 @@ export default function Home() {
 
       <section id="process" className="mt-section scroll-mt-6 pb-section">
         <SectionCaption number="02" title="Процес роботи" />
-        <div className="mt-6 grid grid-cols-1 gap-6 min-[561px]:grid-cols-2 min-[861px]:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-6 tablet:grid-cols-2 desktop:grid-cols-4">
           {steps.map((step) => (
             <ProcessCard key={step.title} {...step} />
           ))}
@@ -99,7 +99,7 @@ export default function Home() {
 
       <section id="cases" className="scroll-mt-6 pb-section">
         <SectionCaption number="03" title="Кейси" />
-        <div className="mt-6 grid grid-cols-1 gap-6 min-[561px]:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 tablet:grid-cols-3">
           {cases.map((item) => (
             <WorkCard key={item.title} href="#cases" {...item} />
           ))}

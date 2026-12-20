@@ -93,9 +93,13 @@ export const Samples = ({ className, children }) => (
   </div>
 </Samples>
 
+## Брейкпоінти
+
+Три токени: `tablet:` (від 561px), `desktop:` (від 861px), `wide:` (від 1201px). Приклад: `desktop:flex-row`. Значення в `@theme`, у класах квадратних дужок немає.
+
 ## Відступи
 
-Кроки 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`). Окремо для сторінок: `section`.
+Кроки 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`). Окремо для сторінок: `section`. Для розкладки сторінки й героя є токени `page`, `page-end`, `page-top`, `page-end-mobile`, `hero-stack`, `actions`, `portrait`, `hero`, `optical` (класи `px-page`, `pb-page-end`, `gap-actions`, `grid-cols-hero`, `min-h-hero`, `-mt-optical`), для картки кроку `card-end` (`pb-card-end`). Значення в `@theme`.
 
 <Samples className="flex items-end gap-6">
   <div className="flex flex-col items-start gap-2">

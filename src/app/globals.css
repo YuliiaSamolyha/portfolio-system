@@ -57,6 +57,30 @@
 
   /* Лише для сторінок, не для компонентів: відстань між секціями */
   --spacing-section: 3.5rem; /* 56 */
+
+  /* Розкладка сторінки й героя (лише сторінки): px-page, gap-page, pb-page-end, pt-page-top, pb-page-end-mobile, gap-hero-stack, gap-actions, grid-cols-hero, min-h-hero, -mt-optical */
+  --spacing-page: 6.5rem; /* 104, бокові поля сторінки й проміжок героя */
+  --spacing-page-end: 5.75rem; /* 92, нижній відступ сторінки */
+  --spacing-actions: 4.5rem; /* 72, проміжок між кнопками героя */
+  --spacing-portrait: 25.5rem; /* 408, колонка фото героя */
+  --spacing-hero: 30.8rem; /* мінімальна висота героя */
+  --spacing-page-top: 2.75rem; /* 44, верхнє поле сторінки на широкому екрані */
+  --spacing-page-end-mobile: 3rem; /* 48, нижнє поле сторінки на мобільному */
+  --spacing-hero-stack: 1.75rem; /* 28, проміжки героя на мобільному й між блоками тексту */
+  --spacing-optical: 0.2em; /* оптичне вирівнювання верху літер заголовка з фото */
+
+  /* Лише для компонента: нижній відступ картки кроку */
+  --spacing-card-end: 3.5rem; /* 56 */
+
+  /* Брейкпоінти: tablet:, desktop:, wide: (від цієї ширини й ширше) */
+  --breakpoint-tablet: 561px;
+  --breakpoint-desktop: 861px;
+  --breakpoint-wide: 1201px;
+}
+
+/* Колонки героя: фото й текст */
+@utility grid-cols-hero {
+  grid-template-columns: var(--spacing-portrait) 1fr;
 }
 
 /* Шрифти беруть значення з next/font (див. fonts.ts) */

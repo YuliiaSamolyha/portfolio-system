@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Картка кроку процесу роботи: назва й текст, без обкладинки й посилання. Фон `surface`, лінії `line` зверху й знизу, лівий padding 8, нижній 56. Токени: `text-heading`, `text-body`, `ink`, `ink-muted`. Для робіт з обкладинкою є `WorkCard`.",
+          "Картка кроку процесу роботи: назва й текст, без обкладинки й посилання. Фон `surface`, лінії `line` зверху й знизу, лівий padding 8, нижній 56 (токен `card-end`, клас `pb-card-end`). Токени: `text-heading`, `text-body`, `ink`, `ink-muted`. Для робіт з обкладинкою є `WorkCard`.",
       },
     },
   },

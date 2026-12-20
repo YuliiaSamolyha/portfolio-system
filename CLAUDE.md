@@ -56,7 +56,8 @@
 ## Відступи, радіуси й пропорції
 
 - Відступи: 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8: `p-4`, `gap-6`, `px-8`. Окремих токенів відступів немає.
-- Токени розкладки сторінки: у `@theme` є лише `--spacing-section` (56): `py-section`. Тільки на сторінках, не в компонентах. Інші значення розкладки (44, 72, 92, 104) ще не оголошені.
+- Токени розкладки сторінки (лише сторінки й герой, не компоненти): `section` (56, `py-section`), `page` (104, `px-page`, `gap-page`), `page-end` (92, `pb-page-end`), `page-top` (44, `pt-page-top`), `page-end-mobile` (48, `pb-page-end-mobile`), `hero-stack` (28, `gap-hero-stack`), `actions` (72, `gap-actions`), `portrait` (408) і утиліта `grid-cols-hero`, `hero` (`min-h-hero`), `optical` (`-mt-optical`). Для картки кроку є `card-end` (56, `pb-card-end`).
+- Брейкпоінти: `tablet:` (від 561px), `desktop:` (від 861px), `wide:` (від 1201px). Не пиши `min-[861px]:`.
 - Радіуси: `rounded-control` (кнопки, поля) і `rounded-card` (картки, фото), обидва 0. Індикатор статусу: `rounded-full`. Стандартні `rounded-lg` тощо не працюють.
 - Пропорції: `aspect-portrait` (265/320, фото героя), `aspect-cover` (4/3, обкладинка роботи).
 - Мобільна адаптація (≤860px): padding сторінки 24 / 24 / 48, проміжок героя 28, проміжок кнопок 16.
@@ -67,8 +68,8 @@
 
 - `Button`: `variant` `primary` | `secondary`, `size` `md` | `lg`, `disabled`, `disabledReason`. Стани default, hover (`bg-line`), focus (контур `ink`), disabled (`aria-disabled`, лишається у фокусі, клік нічого не робить; `disabledReason` показується під кнопкою й зв'язаний через `aria-describedby`).
 - `FormField`: поле з `label` над ним, `error`, `errorText`, `disabled`. Стани default, hover, focus, заповнене, помилка (межа `danger`, іконка й текст під полем), disabled.
-- `Navigation`: `items` (`label`, `href`), `active`, `label`. Від 861px пункти в ряд, нижче меню в кнопці, закривається Escape й кліком поза меню. Активний пункт має `aria-current="page"` і нижню лінію `ink`.
-- `WorkCard`: `cover` (імпорт з assets), `coverAlt`, `kind` `team` | `solo`, `title`, `description`, `href`. Уся картка є посиланням. Стани default, hover, focus.
+- `Navigation`: `items` (`label`, `href`, `disabled`, `disabledReason`), `active`, `label`. Від 861px (`desktop:`) пункти в ряд, нижче меню в кнопці, закривається Escape й кліком поза меню. Активний пункт має `aria-current="page"` і нижню лінію `ink`.
+- `WorkCard`: `cover` (імпорт з assets), `coverAlt`, `kind` `team` | `solo`, `title`, `description`, `href`, `disabled`, `disabledReason`. Уся картка є посиланням. Стани default, hover, focus, disabled (`aria-disabled`, лишається у фокусі, клік нічого не робить, пояснення в картці).
 - `ProcessCard`: `title`, `description`. Лише текст, без посилання.
 - `SectionCaption`: `number`, `title`. Виводить «[ 01 ] Назва».
 - `Status`: `children`. Індикатор `bg-online` і текст.

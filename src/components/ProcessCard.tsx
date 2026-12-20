@@ -11,7 +11,7 @@ export interface ProcessCardProps {
  */
 export function ProcessCard({ title, description }: ProcessCardProps) {
   return (
-    <article className="flex flex-col gap-4 bg-surface rounded-card border-y-2 border-line pt-2 pb-[3.5rem] pl-2 pr-2">
+    <article className="flex flex-col gap-4 bg-surface rounded-card border-y-2 border-line pt-2 pb-card-end pl-2 pr-2">
       <h3 className="font-head text-heading text-ink">{title}</h3>
       <p className="font-body text-body text-ink-muted">{description}</p>
     </article>
